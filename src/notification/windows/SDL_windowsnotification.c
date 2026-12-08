@@ -28,6 +28,9 @@
 #include "../../core/windows/SDL_windows.h"
 #define COBJMACROS
 #include <Windows.ui.notifications.h>
+
+#if WINDOWS_FOUNDATION_UNIVERSALAPICONTRACT_VERSION >= 0x10000
+
 #include <bcrypt.h>
 #include <initguid.h>
 #include <roapi.h>
@@ -1177,3 +1180,9 @@ bool SDL_RequestNotificationPermission(void)
     // Notifications are supported on Win10 or higher.
     return InitToastSystem();
 }
+
+#else
+
+#include "../dummy/SDL_dummynotification.c"
+
+#endif

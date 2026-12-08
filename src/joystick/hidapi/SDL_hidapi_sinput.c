@@ -257,13 +257,13 @@ typedef struct
 } SDL_DriverSInput_Context;
 
 // Converts raw int16_t gyro scale setting
-static inline float CalculateGyroScale(uint16_t dps_range)
+static SDL_INLINE float CalculateGyroScale(uint16_t dps_range)
 {
     return SDL_PI_F / 180.0f / (32768.0f / (float)dps_range);
 }
 
 // Converts raw int16_t accel scale setting
-static inline float CalculateAccelScale(uint16_t g_range)
+static SDL_INLINE float CalculateAccelScale(uint16_t g_range)
 {
     return SDL_STANDARD_GRAVITY / (32768.0f / (float)g_range);
 }
@@ -610,7 +610,7 @@ static bool RetrieveSDLFeatures(SDL_HIDAPI_Device *device)
 
 // Type 2 haptics are for more traditional rumble such as
 // ERM motors or simulated ERM motors
-static inline void HapticsType2Pack(SINPUT_HAPTIC_S *in, Uint8 *out)
+static SDL_INLINE void HapticsType2Pack(SINPUT_HAPTIC_S *in, Uint8 *out)
 {
     // Type of haptics
     out[0] = 2;

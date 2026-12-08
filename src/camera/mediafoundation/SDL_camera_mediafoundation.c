@@ -153,13 +153,13 @@ static SDL_Colorspace GetMediaTypeColorspace(IMFMediaType *mediatype, SDL_Colors
             case MFVideoPrimaries_EBU3213:
                 primaries = SDL_COLOR_PRIMARIES_EBU3213;
                 break;
-            case MFVideoPrimaries_BT2020:
+            case 9 /* MFVideoPrimaries_BT2020 */:
                 primaries = SDL_COLOR_PRIMARIES_BT2020;
                 break;
-            case MFVideoPrimaries_XYZ:
+            case 10 /* MFVideoPrimaries_XYZ */:
                 primaries = SDL_COLOR_PRIMARIES_XYZ;
                 break;
-            case MFVideoPrimaries_DCI_P3:
+            case 11 /* MFVideoPrimaries_DCI_P3 */:
                 primaries = SDL_COLOR_PRIMARIES_SMPTE432;
                 break;
             default:
@@ -194,10 +194,10 @@ static SDL_Colorspace GetMediaTypeColorspace(IMFMediaType *mediatype, SDL_Colors
             case MFVideoTransFunc_Log_100:
                 transfer = SDL_TRANSFER_CHARACTERISTICS_LOG100;
                 break;
-            case MFVideoTransFunc_2084:
+            case 15 /* MFVideoTransFunc_2084 */:
                 transfer = SDL_TRANSFER_CHARACTERISTICS_PQ;
                 break;
-            case MFVideoTransFunc_HLG:
+            case 16 /* MFVideoTransFunc_HLG */:
                 transfer = SDL_TRANSFER_CHARACTERISTICS_HLG;
                 break;
             case 18 /* MFVideoTransFunc_BT1361_ECG */:
@@ -226,7 +226,7 @@ static SDL_Colorspace GetMediaTypeColorspace(IMFMediaType *mediatype, SDL_Colors
             case MFVideoTransferMatrix_SMPTE240M:
                 matrix = SDL_MATRIX_COEFFICIENTS_SMPTE240;
                 break;
-            case MFVideoTransferMatrix_BT2020_10:
+            case 4 /* MFVideoTransferMatrix_BT2020_10 */:
                 matrix = SDL_MATRIX_COEFFICIENTS_BT2020_NCL;
                 break;
             case 6 /* MFVideoTransferMatrix_Identity */:

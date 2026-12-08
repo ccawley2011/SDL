@@ -1256,7 +1256,7 @@ static SDL_GPUCommandBuffer *VULKAN_AcquireCommandBuffer(SDL_GPURenderer *driver
 
 // Error Handling
 
-static inline const char *VkErrorMessages(VkResult code)
+static SDL_INLINE const char *VkErrorMessages(VkResult code)
 {
 #define ERR_TO_STR(e) \
     case e:           \
@@ -1316,7 +1316,7 @@ static inline const char *VkErrorMessages(VkResult code)
 
 // Utility
 
-static inline VkPolygonMode SDLToVK_PolygonMode(
+static SDL_INLINE VkPolygonMode SDLToVK_PolygonMode(
     VulkanRenderer *renderer,
     SDL_GPUFillMode mode)
 {
@@ -1339,14 +1339,14 @@ static inline VkPolygonMode SDLToVK_PolygonMode(
 
 // Vulkan: Memory Allocation
 
-static inline VkDeviceSize VULKAN_INTERNAL_NextHighestAlignment(
+static SDL_INLINE VkDeviceSize VULKAN_INTERNAL_NextHighestAlignment(
     VkDeviceSize n,
     VkDeviceSize align)
 {
     return align * ((n + align - 1) / align);
 }
 
-static inline Uint32 VULKAN_INTERNAL_NextHighestAlignment32(
+static SDL_INLINE Uint32 VULKAN_INTERNAL_NextHighestAlignment32(
     Uint32 n,
     Uint32 align)
 {
@@ -11249,7 +11249,7 @@ static bool VULKAN_SupportsTextureFormat(
 
 // Device instantiation
 
-static inline Uint8 CheckDeviceExtensions(
+static SDL_INLINE Uint8 CheckDeviceExtensions(
     VkExtensionProperties *extensions,
     Uint32 numExtensions,
     VulkanExtensions *supports)
@@ -11272,7 +11272,7 @@ static inline Uint8 CheckDeviceExtensions(
             supports->KHR_maintenance1);
 }
 
-static inline Uint32 GetDeviceExtensionCount(VulkanExtensions *supports)
+static SDL_INLINE Uint32 GetDeviceExtensionCount(VulkanExtensions *supports)
 {
     return (
         supports->KHR_swapchain +
@@ -11282,7 +11282,7 @@ static inline Uint32 GetDeviceExtensionCount(VulkanExtensions *supports)
         supports->EXT_texture_compression_astc_hdr);
 }
 
-static inline void CreateDeviceExtensionArray(
+static SDL_INLINE void CreateDeviceExtensionArray(
     VulkanExtensions *supports,
     const char **extensions)
 {
@@ -11299,7 +11299,7 @@ static inline void CreateDeviceExtensionArray(
 #undef CHECK
 }
 
-static inline Uint8 SupportsInstanceExtension(
+static SDL_INLINE Uint8 SupportsInstanceExtension(
     const char *ext,
     VkExtensionProperties *availableExtensions,
     Uint32 numAvailableExtensions)

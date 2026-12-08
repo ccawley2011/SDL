@@ -23,7 +23,7 @@ static SDLTest_CommonState *state;
 /*
  * prototypes
  */
-static void abort_execution(void);
+static SDL_NORETURN void abort_execution(void);
 static void HapticPrintSupported(SDL_Haptic *);
 
 /**

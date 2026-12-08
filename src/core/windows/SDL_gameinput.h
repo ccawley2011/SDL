@@ -30,6 +30,14 @@
 #pragma GCC diagnostic ignored "-Wundef"
 #endif
 
+#ifndef APP_LOCAL_DEVICE_ID_SIZE
+#define APP_LOCAL_DEVICE_ID_SIZE 32
+typedef struct APP_LOCAL_DEVICE_ID
+{
+    BYTE value[APP_LOCAL_DEVICE_ID_SIZE];
+} APP_LOCAL_DEVICE_ID;
+#endif
+
 #include "gameinput.h"
 
 #ifdef HAVE_GCC_DIAGNOSTIC_PRAGMA

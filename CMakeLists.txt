@@ -2540,6 +2540,7 @@ elseif(WINDOWS OR CYGWIN)
   endif()
   set(SDL_GAMEINPUT_DYNAMIC 0)
 
+  check_include_file(dxgi1_4.h HAVE_DXGI1_4_H)
   check_include_file(dxgi1_5.h HAVE_DXGI1_5_H)
   check_include_file(dxgi1_6.h HAVE_DXGI1_6_H)
   check_include_file(tpcshrd.h HAVE_TPCSHRD_H)

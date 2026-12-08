@@ -69,7 +69,7 @@ typedef struct
     };
 } Float4X4;
 
-static inline Float4X4 MatrixIdentity(void)
+static SDL_INLINE Float4X4 MatrixIdentity(void)
 {
     Float4X4 m;
     SDL_zero(m);
@@ -80,7 +80,7 @@ static inline Float4X4 MatrixIdentity(void)
     return m;
 }
 
-static inline Float4X4 MatrixMultiply(Float4X4 M1, Float4X4 M2)
+static SDL_INLINE Float4X4 MatrixMultiply(Float4X4 M1, Float4X4 M2)
 {
     Float4X4 m;
     m.v._11 = M1.v._11 * M2.v._11 + M1.v._12 * M2.v._21 + M1.v._13 * M2.v._31 + M1.v._14 * M2.v._41;
@@ -102,7 +102,7 @@ static inline Float4X4 MatrixMultiply(Float4X4 M1, Float4X4 M2)
     return m;
 }
 
-static inline Float4X4 MatrixScaling(float x, float y, float z)
+static SDL_INLINE Float4X4 MatrixScaling(float x, float y, float z)
 {
     Float4X4 m;
     SDL_zero(m);
@@ -113,7 +113,7 @@ static inline Float4X4 MatrixScaling(float x, float y, float z)
     return m;
 }
 
-static inline Float4X4 MatrixTranslation(float x, float y, float z)
+static SDL_INLINE Float4X4 MatrixTranslation(float x, float y, float z)
 {
     Float4X4 m;
     SDL_zero(m);
@@ -127,7 +127,7 @@ static inline Float4X4 MatrixTranslation(float x, float y, float z)
     return m;
 }
 
-static inline Float4X4 MatrixRotationX(float r)
+static SDL_INLINE Float4X4 MatrixRotationX(float r)
 {
     float sinR = SDL_sinf(r);
     float cosR = SDL_cosf(r);
@@ -142,7 +142,7 @@ static inline Float4X4 MatrixRotationX(float r)
     return m;
 }
 
-static inline Float4X4 MatrixRotationY(float r)
+static SDL_INLINE Float4X4 MatrixRotationY(float r)
 {
     float sinR = SDL_sinf(r);
     float cosR = SDL_cosf(r);
@@ -157,7 +157,7 @@ static inline Float4X4 MatrixRotationY(float r)
     return m;
 }
 
-static inline Float4X4 MatrixRotationZ(float r)
+static SDL_INLINE Float4X4 MatrixRotationZ(float r)
 {
     float sinR = SDL_sinf(r);
     float cosR = SDL_cosf(r);

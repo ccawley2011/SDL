@@ -191,7 +191,10 @@ function(SDL_AddCommonCompilerFlags TARGET)
   endif()
 
   if(MSVC)
-    target_compile_options(${TARGET} PRIVATE /utf-8)
+    cached_check_c_compiler_flag("/utf-8" COMPILER_SUPPORTS_UTF8)
+    if(COMPILER_SUPPORTS_FDIAGNOSTICS_COLOR_ALWAYS)
+      target_compile_options(${TARGET} PRIVATE /utf-8)
+    endif()
   endif()
 endfunction()
 

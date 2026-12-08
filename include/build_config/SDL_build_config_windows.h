@@ -26,9 +26,11 @@
 #include <SDL3/SDL_platform_defines.h>
 
 /* winsdkver.h defines _WIN32_MAXVER for SDK version detection. It is present since at least the Windows 7 SDK,
- * but out of caution we'll only use it if the compiler supports __has_include() to confirm its presence.
- * If your compiler doesn't support __has_include() but you have winsdkver.h, define HAVE_WINSDKVER_H.  */
-#if !defined(HAVE_WINSDKVER_H) && defined(__has_include)
+ * which is included with Visual Studio 2010 or later, but as a fallback we'll use __has_include() to confirm
+ * its presence. If your compiler doesn't support this but you have winsdkver.h, define HAVE_WINSDKVER_H.  */
+#if !defined(HAVE_WINSDKVER_H) && defined(_MSC_VER) && (_MSC_VER >= 1600)
+#define HAVE_WINSDKVER_H 1
+#elif !defined(HAVE_WINSDKVER_H) && defined(__has_include)
 #if __has_include(<winsdkver.h>)
 #define HAVE_WINSDKVER_H 1
 #endif
@@ -85,6 +87,7 @@ typedef unsigned int uintptr_t;
 #define HAVE_DXGI_H 1
 #define HAVE_XINPUT_H 1
 #if defined(_WIN32_MAXVER) && _WIN32_MAXVER >= 0x0A00  /* Windows 10 SDK */
+#define HAVE_DXGI1_4_H 1
 #define HAVE_DXGI1_5_H 1
 #define HAVE_DXGI1_6_H 1
 #endif
@@ -260,7 +263,9 @@ typedef unsigned int uintptr_t;
 #ifdef HAVE_D3D11_H
 #define SDL_VIDEO_RENDER_D3D11 1
 #endif
+#ifdef HAVE_DXGI1_6_H
 #define SDL_VIDEO_RENDER_D3D12 1
+#endif
 
 /* Enable OpenGL support */
 #define SDL_VIDEO_OPENGL 1
@@ -275,10 +280,9 @@ typedef unsigned int uintptr_t;
 #define SDL_VIDEO_RENDER_VULKAN 1
 
 /* Enable GPU support */
-#ifdef HAVE_D3D11_H
-#define SDL_GPU_D3D11 1
-#endif
+#ifdef HAVE_DXGI1_6_H
 #define SDL_GPU_D3D12 1
+#endif
 #define SDL_GPU_VULKAN 1
 #define HAVE_GPU_OPENXR 1
 #define SDL_VIDEO_RENDER_GPU 1

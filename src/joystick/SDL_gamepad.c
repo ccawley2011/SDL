@@ -831,7 +831,7 @@ static GamepadMapping_t *SDL_CreateMappingForAndroidGamepad(SDL_GUID guid)
 /*
 * Helper function to apply SInput decoded styles to the mapping string
 */
-static inline void SDL_SInputStylesMapExtraction(SDL_SInputStyles_t* styles, char* mapping_string, size_t mapping_string_len)
+static SDL_INLINE void SDL_SInputStylesMapExtraction(SDL_SInputStyles_t* styles, char* mapping_string, size_t mapping_string_len)
 {
     int current_button = 0;
     int current_axis = 0;

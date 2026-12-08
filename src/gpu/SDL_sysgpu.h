@@ -158,7 +158,7 @@ typedef struct BlitPipelineCacheEntry
 #define SDL_GPU_SWAPCHAINCOMPOSITION_MAX_ENUM_VALUE (SDL_GPU_SWAPCHAINCOMPOSITION_HDR10_ST2084 + 1)
 #define SDL_GPU_PRESENTMODE_MAX_ENUM_VALUE          (SDL_GPU_PRESENTMODE_MAILBOX + 1)
 
-static inline Sint32 Texture_GetBlockWidth(
+static SDL_INLINE Sint32 Texture_GetBlockWidth(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -279,7 +279,7 @@ static inline Sint32 Texture_GetBlockWidth(
     }
 }
 
-static inline Sint32 Texture_GetBlockHeight(
+static SDL_INLINE Sint32 Texture_GetBlockHeight(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -400,7 +400,7 @@ static inline Sint32 Texture_GetBlockHeight(
     }
 }
 
-static inline bool IsDepthFormat(
+static SDL_INLINE bool IsDepthFormat(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -416,7 +416,7 @@ static inline bool IsDepthFormat(
     }
 }
 
-static inline bool IsStencilFormat(
+static SDL_INLINE bool IsStencilFormat(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -429,7 +429,7 @@ static inline bool IsStencilFormat(
     }
 }
 
-static inline bool IsIntegerFormat(
+static SDL_INLINE bool IsIntegerFormat(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -452,7 +452,7 @@ static inline bool IsIntegerFormat(
     }
 }
 
-static inline bool IsCompressedFormat(
+static SDL_INLINE bool IsCompressedFormat(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -517,7 +517,7 @@ static inline bool IsCompressedFormat(
     }
 }
 
-static inline bool FormatHasAlpha(
+static SDL_INLINE bool FormatHasAlpha(
     SDL_GPUTextureFormat format)
 {
     switch (format) {
@@ -600,12 +600,12 @@ static inline bool FormatHasAlpha(
     }
 }
 
-static inline Uint32 IndexSize(SDL_GPUIndexElementSize size)
+static SDL_INLINE Uint32 IndexSize(SDL_GPUIndexElementSize size)
 {
     return (size == SDL_GPU_INDEXELEMENTSIZE_16BIT) ? 2 : 4;
 }
 
-static inline Uint32 BytesPerRow(
+static SDL_INLINE Uint32 BytesPerRow(
     Sint32 width,
     SDL_GPUTextureFormat format)
 {

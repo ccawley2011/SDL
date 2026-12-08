@@ -51,12 +51,12 @@ static const struct {
     { SDL_PROP_APP_METADATA_TYPE_STRING, "game" }
 };
 
-static inline Uint16 read_u16(const BytePusher* vm, Uint32 addr) {
+static SDL_INLINE Uint16 read_u16(const BytePusher* vm, Uint32 addr) {
     const Uint8* ptr = &vm->ram[addr];
     return ((Uint16)ptr[0] << 8) | ((Uint16)ptr[1]);
 }
 
-static inline Uint32 read_u24(const BytePusher* vm, Uint32 addr) {
+static SDL_INLINE Uint32 read_u24(const BytePusher* vm, Uint32 addr) {
     const Uint8* ptr = &vm->ram[addr];
     return ((Uint32)ptr[0] << 16) | ((Uint32)ptr[1] << 8) | ((Uint32)ptr[2]);
 }

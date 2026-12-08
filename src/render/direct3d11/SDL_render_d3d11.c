@@ -33,12 +33,18 @@
 #include <d3d11_1.h>
 #ifdef HAVE_DXGI1_5_H
 #include <dxgi1_5.h>
-#else
+#elif defined(HAVE_DXGI1_4_H)
 #include <dxgi1_4.h>
+#else
+#include <dxgi1_3.h>
 #endif
 #include <dxgidebug.h>
 
 #include "SDL_shaders_d3d11.h"
+
+#ifndef DXGI_DEBUG_RLO_IGNORE_INTERNAL
+#define DXGI_DEBUG_RLO_IGNORE_INTERNAL 0x4
+#endif
 
 #define SAFE_RELEASE(X)                                   \
     if ((X)) {                                            \
@@ -856,7 +862,11 @@ static HRESULT D3D11_CreateSwapChain(SDL_Renderer *renderer, int w, int h)
 {
     D3D11_RenderData *data = (D3D11_RenderData *)renderer->internal;
     IUnknown *coreWindow = NULL;
-    IDXGISwapChain3 *swapChain3 = NULL;
+#ifdef HAVE_DXGI1_4_H
+    IDXGISwapChain3 *swapChain = NULL;
+#else
+    IDXGISwapChain2 *swapChain = NULL;
+#endif
     HRESULT result = S_OK;
 
     // Create a swap chain using the same adapter as the existing Direct3D device.
@@ -933,7 +943,8 @@ static HRESULT D3D11_CreateSwapChain(SDL_Renderer *renderer, int w, int h)
     }
     data->swapEffect = swapChainDesc.SwapEffect;
 
-    if (SUCCEEDED(IDXGISwapChain1_QueryInterface(data->swapChain, &SDL_IID_IDXGISwapChain2, (void **)&swapChain3))) {
+    if (SUCCEEDED(IDXGISwapChain1_QueryInterface(data->swapChain, &SDL_IID_IDXGISwapChain2, (void **)&swapChain))) {
+#ifdef HAVE_DXGI1_4_H
         UINT colorspace_support = 0;
         DXGI_COLOR_SPACE_TYPE colorspace;
         switch (renderer->output_colorspace) {
@@ -948,14 +959,16 @@ static HRESULT D3D11_CreateSwapChain(SDL_Renderer *renderer, int w, int h)
             colorspace = DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709;
             break;
         }
-        if (SUCCEEDED(IDXGISwapChain3_CheckColorSpaceSupport(swapChain3, colorspace, &colorspace_support)) &&
+        if (SUCCEEDED(IDXGISwapChain3_CheckColorSpaceSupport(swapChain, colorspace, &colorspace_support)) &&
             (colorspace_support & DXGI_SWAP_CHAIN_COLOR_SPACE_SUPPORT_FLAG_PRESENT)) {
-            result = IDXGISwapChain3_SetColorSpace1(swapChain3, colorspace);
+            result = IDXGISwapChain3_SetColorSpace1(swapChain, colorspace);
             if (FAILED(result)) {
                 WIN_SetErrorFromHRESULT("IDXGISwapChain3::SetColorSpace1", result);
                 goto done;
             }
-        } else if (colorspace != DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709) {
+        } else
+#endif
+        if (renderer->output_colorspace != SDL_COLORSPACE_SRGB_LINEAR) {
             // Not the default, we're not going to be able to present in this colorspace
             SDL_SetError("Unsupported output colorspace");
             result = DXGI_ERROR_UNSUPPORTED;
@@ -967,7 +980,7 @@ static HRESULT D3D11_CreateSwapChain(SDL_Renderer *renderer, int w, int h)
     SDL_SetPointerProperty(SDL_GetRendererProperties(renderer), SDL_PROP_RENDERER_D3D11_SWAPCHAIN_POINTER, data->swapChain);
 
 done:
-    SAFE_RELEASE(swapChain3);
+    SAFE_RELEASE(swapChain);
     SAFE_RELEASE(coreWindow);
     return result;
 }

@@ -428,7 +428,13 @@ float SDLTest_RandomFloat(void)
 
 double SDLTest_RandomUnitDouble(void)
 {
+#if (defined(_MSC_VER) && (_MSC_VER < 1913)) || (!defined(_MSC_VER) && (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 199901L)))
+    // no hexidecimal float notation, do it the hard way. MSVC before 15.6 (2017), etc, needs this.
+    const union { Uint64 u64; double d; } double_union = { 0x3CA0000000000000 };
+    return (double)(SDLTest_RandomUint64() >> (64-53)) * double_union.d;
+#else
     return (double)(SDLTest_RandomUint64() >> (64-53)) * 0x1.0p-53;
+#endif
 }
 
 double SDLTest_RandomDouble(void)
